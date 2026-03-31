@@ -1,0 +1,103 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: myntra-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - myntra-network
+
+  auth-service:
+    build: ./auth-service
+    container_name: myntra-auth
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - MONGODB_URI=mongodb://mongodb:27017/myntra_auth
+      - JWT_SECRET=myntra_jwt_secret_key_2024
+      - JWT_EXPIRES_IN=7d
+    depends_on:
+      - mongodb
+    networks:
+      - myntra-network
+
+  product-service:
+    build: ./product-service
+    container_name: myntra-products
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+      - MONGODB_URI=mongodb://mongodb:27017/myntra_products
+    depends_on:
+      - mongodb
+    networks:
+      - myntra-network
+
+  cart-service:
+    build: ./cart-service
+    container_name: myntra-cart
+    ports:
+      - "3003:3003"
+    environment:
+      - PORT=3003
+      - MONGODB_URI=mongodb://mongodb:27017/myntra_cart
+    depends_on:
+      - mongodb
+    networks:
+      - myntra-network
+
+  order-service:
+    build: ./order-service
+    container_name: myntra-orders
+    ports:
+      - "3004:3004"
+    environment:
+      - PORT=3004
+      - MONGODB_URI=mongodb://mongodb:27017/myntra_orders
+    depends_on:
+      - mongodb
+    networks:
+      - myntra-network
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: myntra-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - JWT_SECRET=myntra_jwt_secret_key_2024
+      - AUTH_SERVICE_URL=http://auth-service:3001
+      - PRODUCT_SERVICE_URL=http://product-service:3002
+      - CART_SERVICE_URL=http://cart-service:3003
+      - ORDER_SERVICE_URL=http://order-service:3004
+    depends_on:
+      - auth-service
+      - product-service
+      - cart-service
+      - order-service
+    networks:
+      - myntra-network
+
+  frontend:
+    build: ./frontend
+    container_name: myntra-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api-gateway
+    networks:
+      - myntra-network
+
+networks:
+  myntra-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:

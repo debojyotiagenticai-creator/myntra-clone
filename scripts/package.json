@@ -1,0 +1,13 @@
+{
+  "name": "seed-scripts",
+  "version": "1.0.0",
+  "scripts": {
+    "seed-users": "node seed-users.js",
+    "seed-products": "cd ../product-service && node src/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "mongoose": "^8.6.0"
+  }
+}

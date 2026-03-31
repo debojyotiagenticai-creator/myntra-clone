@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Assistant', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #282c3f;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.myntra-btn {
+  @apply bg-myntra-pink text-white font-semibold py-3 px-8 rounded-sm uppercase tracking-wider text-sm
+    hover:bg-myntra-pink-dark transition-colors duration-200;
+}
+
+.myntra-btn-outline {
+  @apply border-2 border-myntra-pink text-myntra-pink font-semibold py-3 px-8 rounded-sm uppercase tracking-wider text-sm
+    hover:bg-myntra-pink hover:text-white transition-colors duration-200;
+}
+
+.myntra-input {
+  @apply w-full px-4 py-3 border border-myntra-border rounded-sm text-sm
+    focus:outline-none focus:border-myntra-pink transition-colors;
+}
+
+.product-card {
+  @apply bg-white rounded-sm overflow-hidden cursor-pointer transition-shadow duration-200 hover:shadow-lg;
+}
+
+.discount-badge {
+  @apply bg-myntra-pink text-white text-xs font-bold px-2 py-1 rounded-sm;
+}
